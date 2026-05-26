@@ -1,0 +1,51 @@
+[package]
+name = "mcp-manager"
+version = "0.1.0"
+edition = "2024"
+description = "Native Linux desktop application to manage MCP (Model Context Protocol) servers"
+
+[dependencies]
+# GTK4 + libadwaita
+gtk4 = { version = "0.11.3", features = ["v4_22"] }
+libadwaita = { version = "0.9.1", features = ["v1_9"] }
+gio = "0.22.6"
+glib = "0.22.7"
+
+# Serialization
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.150"
+
+# Async runtime (timers, channels)
+tokio = { version = "1.52.3", features = ["rt", "time", "sync", "macros"] }
+
+# Process monitoring
+sysinfo = "0.39.2"
+
+# Error handling
+anyhow = "1.0.102"
+thiserror = "2.0.18"
+
+# Logging
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+
+# XDG paths
+dirs = "6.0.0"
+
+# UUID generation
+uuid = { version = "1.23.1", features = ["v4"] }
+
+# Shell word parsing
+shell-words = "1.1.1"
+
+# Unix syscalls
+libc = "0.2.186"
+zbus = { version = "5.15.0", features = ["blocking"] }
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = 3

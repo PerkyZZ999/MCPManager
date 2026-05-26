@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=MCP Manager
+Comment=Manage MCP (Model Context Protocol) servers
+Exec=mcp-manager
+Icon=com.mcpmanager.MCPManager
+Terminal=false
+Categories=Development;Utility;
+StartupNotify=true
+StartupWMClass=com.mcpmanager.MCPManager
+X-GNOME-SingleWindow=true
